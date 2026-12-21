@@ -66,14 +66,29 @@ This project focuses on **heading-aware text chunking**, **semantic search**, **
 
 | Endpoint | Method | Description |
 | :--- | :--- | :--- |
-| `/upload` | POST | Upload one or more PDFs. Parses, chunks, extracts keywords and images. |
-| `/query` | POST | Accepts a user query, retrieves top relevant document chunks + keywords, sends context to LLM, and returns answer. |
+| `/upload` | POST | Upload PDF, PPTX, DOCX, or TXT files. Parses, chunks, extracts images, and indexes embeddings. |
+| `/query` | POST | Accepts a user query, retrieves top relevant document chunks + extracted keywords, queries Ollama (`llama3`), and returns the answer. |
+| `/` | GET | Serves the web UI (`templates/index.html`). |
 
 ---
 
-## 🛠️ Setup Instructions
+## 🛠️ Setup & Run Locally
 
-1. Clone the repository
-2. Install required packages
+### Prerequisites
+- Python 3.9+
+- [Ollama](https://ollama.com/) running locally with `llama3` pulled (`ollama run llama3`)
+
+### Steps
+1. Clone the repository and install dependencies:
    ```bash
+   git clone https://github.com/abhijeeth12/chatbotRAG.git
+   cd chatbotRAG
+   python -m venv .venv
+   # Windows: .venv\Scripts\activate | Linux/macOS: source .venv/bin/activate
    pip install -r requirements.txt
+   ```
+2. Start the Flask app:
+   ```bash
+   python app.py
+   ```
+   Open `http://127.0.0.1:5000` in your browser.
